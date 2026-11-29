@@ -56,9 +56,12 @@ public class BetterClaimSystem extends JavaPlugin {
         return LegacyComponentSerializer.legacyAmpersand().deserialize(text);
     }
 
-    public Component getMsg(String path) {
+    public Component getMsg(String path, String... replacements) {
         String prefix = getConfig().getString("messages.prefix", "&8[&aBetterClaim&8] &r");
         String msg = getConfig().getString("messages." + path, "&cMissing message: " + path);
+        for (int i = 0; i + 1 < replacements.length; i += 2) {
+            msg = msg.replace(replacements[i], replacements[i + 1]);
+        }
         return color(prefix + msg);
     }
 }
