@@ -65,7 +65,7 @@ public class ClaimCommand implements CommandExecutor, TabCompleter {
             } else if (existing.getOwner().equals(player.getUniqueId()) || player.hasPermission("betterclaim.admin")) {
                 plugin.getClaimGUI().openMainMenu(player, existing);
             } else {
-                player.sendMessage(plugin.getMsg("already-claimed").replace("%owner%", existing.getOwnerName()));
+                player.sendMessage(plugin.getMsg("already-claimed", "%owner%", existing.getOwnerName()));
             }
             return true;
         }
@@ -77,7 +77,7 @@ public class ClaimCommand implements CommandExecutor, TabCompleter {
                 if (existing == null) {
                     player.sendMessage(plugin.getMsg("not-claimed"));
                 } else if (!existing.getOwner().equals(player.getUniqueId()) && !player.hasPermission("betterclaim.admin")) {
-                    player.sendMessage(plugin.getMsg("not-owner").replace("%owner%", existing.getOwnerName()));
+                    player.sendMessage(plugin.getMsg("not-owner", "%owner%", existing.getOwnerName()));
                 } else {
                     plugin.getClaimGUI().openMainMenu(player, existing);
                 }
@@ -124,12 +124,12 @@ public class ClaimCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
                 if (!existing.getOwner().equals(player.getUniqueId()) && !player.hasPermission("betterclaim.admin")) {
-                    player.sendMessage(plugin.getMsg("not-owner").replace("%owner%", existing.getOwnerName()));
+                    player.sendMessage(plugin.getMsg("not-owner", "%owner%", existing.getOwnerName()));
                     return true;
                 }
                 Player target = Bukkit.getPlayerExact(args[1]);
                 if (target == null) {
-                    player.sendMessage(plugin.getMsg("player-not-found").replace("%player%", args[1]));
+                    player.sendMessage(plugin.getMsg("player-not-found", "%player%", args[1]));
                     return true;
                 }
                 if (target.getUniqueId().equals(existing.getOwner())) {
@@ -137,12 +137,12 @@ public class ClaimCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
                 if (existing.isTrusted(target.getUniqueId())) {
-                    player.sendMessage(plugin.getMsg("already-trusted").replace("%player%", target.getName()));
+                    player.sendMessage(plugin.getMsg("already-trusted", "%player%", target.getName()));
                     return true;
                 }
                 existing.addTrusted(target.getUniqueId(), target.getName());
                 manager.saveClaims();
-                player.sendMessage(plugin.getMsg("trust-added").replace("%player%", target.getName()));
+                player.sendMessage(plugin.getMsg("trust-added", "%player%", target.getName()));
             }
             case "untrust" -> {
                 if (args.length < 2) {
@@ -154,7 +154,7 @@ public class ClaimCommand implements CommandExecutor, TabCompleter {
                     return true;
                 }
                 if (!existing.getOwner().equals(player.getUniqueId()) && !player.hasPermission("betterclaim.admin")) {
-                    player.sendMessage(plugin.getMsg("not-owner").replace("%owner%", existing.getOwnerName()));
+                    player.sendMessage(plugin.getMsg("not-owner", "%owner%", existing.getOwnerName()));
                     return true;
                 }
                 UUID targetId = null;
@@ -173,12 +173,12 @@ public class ClaimCommand implements CommandExecutor, TabCompleter {
                     }
                 }
                 if (targetId == null) {
-                    player.sendMessage(plugin.getMsg("not-trusted").replace("%player%", args[1]));
+                    player.sendMessage(plugin.getMsg("not-trusted", "%player%", args[1]));
                     return true;
                 }
                 existing.removeTrusted(targetId);
                 manager.saveClaims();
-                player.sendMessage(plugin.getMsg("trust-removed").replace("%player%", targetName));
+                player.sendMessage(plugin.getMsg("trust-removed", "%player%", targetName));
             }
             default -> sendHelp(player);
         }
@@ -196,15 +196,15 @@ public class ClaimCommand implements CommandExecutor, TabCompleter {
         int maxClaims = plugin.getConfig().getInt("settings.max-claims-per-player", 10);
         if (!player.hasPermission("betterclaim.unlimited")
                 && manager.getPlayerClaims(player.getUniqueId()).size() >= maxClaims) {
-            player.sendMessage(plugin.getMsg("max-claims-reached").replace("%max%", String.valueOf(maxClaims)));
+            player.sendMessage(plugin.getMsg("max-claims-reached", "%max%", String.valueOf(maxClaims)));
             return;
         }
 
         manager.createClaim(player, chunk);
         player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1f, 1.2f);
-        player.sendMessage(plugin.getMsg("claim-success")
-                .replace("%x%", String.valueOf(chunk.getX()))
-                .replace("%z%", String.valueOf(chunk.getZ())));
+        player.sendMessage(plugin.getMsg("claim-success",
+                "%x%", String.valueOf(chunk.getX()),
+                "%z%", String.valueOf(chunk.getZ())));
 
         if (plugin.getConfig().getBoolean("settings.show-border-particles", true)) {
             manager.showChunkBorder(player, chunk);
@@ -221,15 +221,15 @@ public class ClaimCommand implements CommandExecutor, TabCompleter {
             return;
         }
         if (!existing.getOwner().equals(player.getUniqueId()) && !player.hasPermission("betterclaim.admin")) {
-            player.sendMessage(plugin.getMsg("not-owner").replace("%owner%", existing.getOwnerName()));
+            player.sendMessage(plugin.getMsg("not-owner", "%owner%", existing.getOwnerName()));
             return;
         }
 
         manager.removeClaim(existing);
         player.playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, 1f, 1f);
-        player.sendMessage(plugin.getMsg("unclaim-success")
-                .replace("%x%", String.valueOf(chunk.getX()))
-                .replace("%z%", String.valueOf(chunk.getZ())));
+        player.sendMessage(plugin.getMsg("unclaim-success",
+                "%x%", String.valueOf(chunk.getX()),
+                "%z%", String.valueOf(chunk.getZ())));
     }
 
     private void sendHelp(Player player) {
