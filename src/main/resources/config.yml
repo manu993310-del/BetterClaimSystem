@@ -1,0 +1,42 @@
+# ==========================================
+#   BetterClaimSystem Configuration
+# ==========================================
+
+settings:
+  # Maximum number of chunks a normal player can claim
+  max-claims-per-player: 10
+  # Worlds where claiming is allowed
+  allowed-worlds:
+    - world
+  # Show green particles around the chunk when claiming or checking border
+  show-border-particles: true
+
+# Default flag states when a player claims a new chunk (true = allowed for outsiders, false = protected)
+default-flags:
+  build: false
+  containers: false
+  interact: false
+  pvp: false
+  explosions: false
+  mob-griefing: false
+
+messages:
+  prefix: "&8[&aBetterClaim&8] &r"
+  no-permission: "&cYou do not have permission to do that."
+  only-players: "&cOnly players can use this command."
+  world-disabled: "&cLand claiming is disabled in this world."
+  claim-success: "&aChunk claimed successfully! &7(&f%x%, %z%&7) &aUse &e/claim menu &ato customize settings."
+  unclaim-success: "&eChunk unclaimed successfully! &7(&f%x%, %z%&7)"
+  already-claimed: "&cThis chunk is already claimed by &e%owner%&c."
+  not-claimed: "&cThis chunk is not claimed yet. Use &e/claim &cto claim it."
+  not-owner: "&cYou do not own this claim. Owner: &e%owner%"
+  max-claims-reached: "&cYou have reached your maximum limit of &e%max% &cclaimed chunks."
+  player-not-found: "&cPlayer &e%player% &cwas not found."
+  cannot-trust-self: "&cYou are already the owner of this claim."
+  already-trusted: "&e%player% &cis already trusted in this claim."
+  trust-added: "&aAdded &e%player% &ato your trusted members for this claim."
+  trust-removed: "&eRemoved &c%player% &efrom your trusted members."
+  not-trusted: "&e%player% &cis not trusted in this claim."
+  border-shown: "&aShowing claim boundaries with particles."
+  config-reloaded: "&aConfiguration and claim data reloaded successfully!"
+  action-denied: "&cYou cannot do that in &e%owner%'s &cclaimed land."
