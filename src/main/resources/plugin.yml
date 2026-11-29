@@ -1,0 +1,26 @@
+name: BetterClaimSystem
+version: 1.0.0
+main: com.better.claimsystem.BetterClaimSystem
+api-version: '1.21'
+author: Manu
+description: A clean, GUI-based land claiming system for Paper servers.
+
+commands:
+  claim:
+    description: Claim land, open claim settings GUI, and manage trusted players.
+    usage: /claim [menu|trust|untrust|list|info|border|unclaim|reload|help]
+    aliases: [claims, land]
+  unclaim:
+    description: Unclaim the chunk you are currently standing in.
+    usage: /unclaim
+
+permissions:
+  betterclaim.use:
+    description: Allows players to claim land and use the claim GUI.
+    default: true
+  betterclaim.unlimited:
+    description: Allows players to claim unlimited chunks.
+    default: op
+  betterclaim.admin:
+    description: Allows admins to bypass claims and reload the plugin.
+    default: op
