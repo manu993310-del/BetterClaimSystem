@@ -38,7 +38,7 @@ public class ClaimListener implements Listener {
 
         if (!claim.isMember(player.getUniqueId()) && !claim.isBuild()) {
             event.setCancelled(true);
-            player.sendMessage(plugin.getMsg("action-denied").replace("%owner%", claim.getOwnerName()));
+            player.sendMessage(plugin.getMsg("action-denied", "%owner%", claim.getOwnerName()));
         }
     }
 
@@ -52,7 +52,7 @@ public class ClaimListener implements Listener {
 
         if (!claim.isMember(player.getUniqueId()) && !claim.isBuild()) {
             event.setCancelled(true);
-            player.sendMessage(plugin.getMsg("action-denied").replace("%owner%", claim.getOwnerName()));
+            player.sendMessage(plugin.getMsg("action-denied", "%owner%", claim.getOwnerName()));
         }
     }
 
@@ -71,7 +71,7 @@ public class ClaimListener implements Listener {
         if (block.getState() instanceof Container || block.getType() == Material.ENDER_CHEST) {
             if (!claim.isContainers()) {
                 event.setCancelled(true);
-                player.sendMessage(plugin.getMsg("action-denied").replace("%owner%", claim.getOwnerName()));
+                player.sendMessage(plugin.getMsg("action-denied", "%owner%", claim.getOwnerName()));
             }
             return;
         }
@@ -82,7 +82,7 @@ public class ClaimListener implements Listener {
             if (!claim.isInteract()) {
                 event.setCancelled(true);
                 if (event.getAction() == Action.RIGHT_CLICK_BLOCK) {
-                    player.sendMessage(plugin.getMsg("action-denied").replace("%owner%", claim.getOwnerName()));
+                    player.sendMessage(plugin.getMsg("action-denied", "%owner%", claim.getOwnerName()));
                 }
             }
         }
