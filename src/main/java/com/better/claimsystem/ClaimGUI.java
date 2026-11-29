@@ -157,7 +157,7 @@ public class ClaimGUI implements Listener {
         ClaimData claim = holder.getClaim();
         if (!claim.getOwner().equals(player.getUniqueId()) && !player.hasPermission("betterclaim.admin")) {
             player.closeInventory();
-            player.sendMessage(plugin.getMsg("not-owner").replace("%owner%", claim.getOwnerName()));
+            player.sendMessage(plugin.getMsg("not-owner", "%owner%", claim.getOwnerName()));
             return;
         }
 
@@ -205,9 +205,9 @@ public class ClaimGUI implements Listener {
                     player.closeInventory();
                     plugin.getClaimManager().removeClaim(claim);
                     player.playSound(player.getLocation(), Sound.ENTITY_ITEM_BREAK, 1f, 1f);
-                    player.sendMessage(plugin.getMsg("unclaim-success")
-                            .replace("%x%", String.valueOf(claim.getChunkX()))
-                            .replace("%z%", String.valueOf(claim.getChunkZ())));
+                    player.sendMessage(plugin.getMsg("unclaim-success",
+                            "%x%", String.valueOf(claim.getChunkX()),
+                            "%z%", String.valueOf(claim.getChunkZ())));
                 }
             }
         } else if (holder.getType() == MenuType.MEMBERS) {
@@ -224,7 +224,7 @@ public class ClaimGUI implements Listener {
                     claim.removeTrusted(targetId);
                     plugin.getClaimManager().saveClaims();
                     player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 1f, 0.8f);
-                    player.sendMessage(plugin.getMsg("trust-removed").replace("%player%", targetName));
+                    player.sendMessage(plugin.getMsg("trust-removed", "%player%", targetName));
                     openMembersMenu(player, claim);
                 }
             }
